@@ -287,7 +287,7 @@ body,
 }
 
 #app-mount {
-    background: var(--md-workspace) !important;
+    background: rgb(0 0 0 / 0.6) !important;
 }
 
 #app-mount :is(
@@ -471,7 +471,7 @@ body,
 
 #app-mount .sidebar_cR4ic2.mobileNavigationOpen_cR4ic2 {
     backdrop-filter: blur(3px);
-    background: color-mix(in srgb, var(--md-surface-high) 94%, transparent);
+    background: color-mix(in srgb, var(--md-surface-high) 64%, transparent);
 }
 
 #app-mount :is(.sidebar__409aa .item_caf372, .sidebarRegion__23e6b .item_aa8da2) {
