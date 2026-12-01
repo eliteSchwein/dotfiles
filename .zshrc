@@ -130,3 +130,7 @@ alias vim="nvim"
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
 export PATH="$PATH:/home/tludwig/.local/bin"
+
+autoload -Uz add-zsh-hook
+bell_on_error() { local s=$?; (( s )) && printf '\a'; return $s }
+add-zsh-hook precmd bell_on_error
