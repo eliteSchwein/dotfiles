@@ -263,11 +263,16 @@ end
 
 refresh_monitor_config()
 set_static_rules()
-fix_startup_workspaces()
+
+-- Only on real startup, not when the config is reloaded (e.g. by matugen).
+hl.on("hyprland.start", function()
+    refresh_monitor_config()
+    fix_startup_workspaces()
+end)
 
 hl.on("monitor.added", handle_monitor_change)
 hl.on("monitor.removed", handle_monitor_change)
-hl.on("config.reloaded", handle_monitor_change)
+-- hl.on("config.reloaded", handle_monitor_change)
 hl.on("workspace.active", handle_workspace_active)
 
 for i = 1, vdesk_count do
