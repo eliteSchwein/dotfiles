@@ -15,17 +15,17 @@ paru -S \
   hyprqt6engine hyprland uwsm hyprland-preview-share-picker-git xdg-desktop-portal-gtk \
   xdg-desktop-portal-hyprland hyprpm hyprutils hyprlang hyprcursor \
   xdg-desktop-portal hyprpicker hyprpolkitagent archlinux-xdg-menu rpm-tools \
-  hyprshot kitty curl wget cmake meson cpio pkg-config gcc wtype hyprsunset openssh shader-slang "${PACMAN_FLAGS[@]}"
+  kitty curl wget cmake meson cpio pkg-config gcc wtype hyprsunset openssh shader-slang "${PACMAN_FLAGS[@]}"
 
 log_info "Install Addon Packages"
 paru -S \
   ark dolphin-plugins kio-extras kio-fuse kde-cli-tools gwenview \
-  ydotool emote papirus-icon-theme-git satty \
+  ydotool emote papirus-icon-theme-gi \
   gimp clipse jq imagemagick \
   power-profiles-daemon \
   wl-clipboard phinger-cursors \
   brightnessctl playerctl inotify-tools \
-  wf-recorder udiskie direnv "${PACMAN_FLAGS[@]}"
+  wf-recorder udiskie direnv hyprscreenshot-bin hypriv-bin "${PACMAN_FLAGS[@]}"
 
 log_info "Install Utilities Packages"
 paru -S \

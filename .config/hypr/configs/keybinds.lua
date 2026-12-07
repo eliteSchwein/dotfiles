@@ -48,8 +48,8 @@ hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd([[sh -c 'hyprctl reload; sleep 0.5; killall dms; systemctl restart --user dms']]))
 
 -- Screenshots Combos
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('bash "' .. scriptDir .. '/screenshot.sh"'))
-hl.bind("Print", hl.dsp.exec_cmd('bash "' .. scriptDir .. '/screenshot.sh"'))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprscreenshot"))
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.exec_cmd("hyprctl dispatch workspace e+1"))
