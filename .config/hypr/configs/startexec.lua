@@ -27,7 +27,7 @@ end)
 
 hl.on("hyprland.start", function()
     -- Browser
-    exec_on_workspace("firefox", "firefox", "11")
+    -- exec_on_workspace("firefox", "firefox", "11")
 
     -- Bug Fixes
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
