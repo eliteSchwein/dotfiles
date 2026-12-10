@@ -1,17 +1,3 @@
-hl.on("workspace.created", function(ws)
-    if ws.addressable_name ~= "special:screenshot" then
-        return
-    end
-
-    if not ws.is_empty then
-        return
-    end
-
-    hl.exec_cmd("foot", {
-        workspace = "special:screenshot silent",
-    })
-end)
-
 local mainMod = "SUPER"
 local vdesk_count = 10
 local monitor_config = {}
