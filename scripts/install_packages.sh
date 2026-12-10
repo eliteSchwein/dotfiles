@@ -25,7 +25,7 @@ paru -S \
   power-profiles-daemon \
   wl-clipboard phinger-cursors \
   brightnessctl playerctl inotify-tools \
-  wf-recorder udiskie direnv hyprscreenshot-bin hypriv-bin "${PACMAN_FLAGS[@]}"
+  wf-recorder udiskie direnv hyprscreenshot hypriv "${PACMAN_FLAGS[@]}"
 
 log_info "Install Utilities Packages"
 paru -S \
