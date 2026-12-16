@@ -35,8 +35,20 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(colorPicker))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"))
 
 -- Hyprsunset
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("hyprctl hyprsunset identity"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("hyprctl hyprsunset temperature 3500"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd([[sh -c '
+    temperature=$(hyprctl hyprsunset temperature) || exit 1
+    case "$temperature" in ""|*[!0-9]*) exit 1 ;; esac
+    if [ "$temperature" -lt 6500 ]; then
+        hyprctl hyprsunset temperature 6500
+    else
+        hyprctl hyprsunset temperature 3500
+    fi
+']]), { description = "Toggle blue light filter" })
+
+hl.bind(mainMod .. " + SHIFT + B", function()
+    local enabled = hl.get_config("decoration.blur.enabled")
+    hl.config({ decoration = { blur = { enabled = not enabled } } })
+end, { description = "Toggle background blur" })
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))

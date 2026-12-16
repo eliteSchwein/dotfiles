@@ -47,5 +47,5 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + Left Mouse Key      | Move Window                                |
 | SUPER + .                   | Opens Emote Menu                           |
 | SUPER + L                   | Lockscreen                                 |
-| SUPER + B                   | Enable Bluelight Filter                    |
-| SUPER + SHIFT + B           | Disable Bluelight Filter                   |
+| SUPER + B                   | Toggle Blue Light Filter                   |
+| SUPER + SHIFT + B           | Toggle background blur without changing window transparency |
