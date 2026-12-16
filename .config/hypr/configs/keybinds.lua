@@ -63,6 +63,11 @@ hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd([[sh -c 'hyprctl reload; sleep 0.5;
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprscreenshot"))
 hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
 
+hl.bind(mainMod .. " + ALT + P", function()
+    local screensharePrivacy = require("configs.rules").screensharePrivacy
+    screensharePrivacy:set_enabled(not screensharePrivacy:is_enabled())
+end, { description = "Toggle screen-share privacy" })
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.exec_cmd("hyprctl dispatch workspace e+1"))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.exec_cmd("hyprctl dispatch workspace e-1"))

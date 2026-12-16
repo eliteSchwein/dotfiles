@@ -1,5 +1,11 @@
 -- Converted from rules.conf to Hyprland Lua config style.
 
+local screensharePrivacy = hl.window_rule({
+    name = "screenshare-privacy",
+    match = { class = "negative:^(steam_app_\\d+)$" },
+    no_screen_share = true,
+})
+
 hl.window_rule({
     match = { class = ".*" },
     suppress_event = "maximize",
@@ -234,3 +240,5 @@ end
 
 hl.on("window.title", fit_fusion_marking_menu_retry)
 hl.on("window.open", fit_fusion_marking_menu_retry)
+
+return { screensharePrivacy = screensharePrivacy }
