@@ -59,9 +59,10 @@ hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 -- Resets V Desktop
 hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd([[sh -c 'hyprctl reload; sleep 0.5; killall dms; systemctl restart --user dms']]))
 
--- Screenshots Combos
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprscreenshot"))
-hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
+-- Screenshots
+local screenshot = hl.dsp.exec_cmd(scriptDir .. "/screenshot.sh")
+hl.bind(mainMod .. " + SHIFT + P", screenshot, { description = "Take a screenshot with privacy temporarily off" })
+hl.bind("Print", screenshot, { description = "Take a screenshot with privacy temporarily off" })
 
 hl.bind(mainMod .. " + ALT + P", function()
     local screensharePrivacy = require("configs.rules").screensharePrivacy

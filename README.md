@@ -38,7 +38,7 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + P                   | Pin Floating Window                        |
 | SUPER + J                   | Switch Split (from horizontal to vertical) |
 | SUPER + F                   | Toggle Fullscreen                          |
-| SUPER + SHIFT + P           | Make Screenshot                            |
+| SUPER + SHIFT + P or Print  | Take a screenshot                          |
 | SUPER + SHIFT + S           | Open Color Picker                          |
 | SUPER + W                   | Open Wallpaper Chooser                     |
 | SUPER + Arrow               | Change Focus of Window                     |
@@ -61,6 +61,10 @@ rule in `.config/hypr/configs/rules.lua`, then run `hyprctl reload`.
 
 Press `Super + Alt + P` to toggle privacy. Turning it off can expose windows
 in an active share. Reloading the config turns privacy back on.
+
+`Super + Shift + P` and `Print` turn privacy off while `hyprscreenshot` runs.
+**Active screen shares can show hidden windows during selection.** Privacy
+turns back on when you finish or cancel, even if it was off beforehand.
 
 For gameplay, share the game window rather than the whole monitor: hidden
 windows can appear as black rectangles over the game, and desktop layers such
