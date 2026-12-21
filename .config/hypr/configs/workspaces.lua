@@ -1,7 +1,15 @@
 local mainMod = "SUPER"
 local vdesk_count = 10
 local monitor_config = {}
+local current_vdesk
 local is_switching_vdesk = false
+local monitor_sync_pending = false
+
+local function vdesk_for_workspace(workspace)
+    if workspace and workspace.id then
+        return ((workspace.id - 1) % vdesk_count) + 1
+    end
+end
 
 local function refresh_monitor_config()
     local active_mons = {}
@@ -47,6 +55,7 @@ local function set_static_rules()
 end
 
 local function fix_startup_workspaces()
+    current_vdesk = 1
     is_switching_vdesk = true
     for _, mon in ipairs(monitor_config) do
         local workspace = mon.output.active_workspace
@@ -91,15 +100,10 @@ local function cleanup_orphans()
     end
 end
 
-local function handle_monitor_change()
-    refresh_monitor_config()
-    set_static_rules()
-    cleanup_orphans()
-end
-
 local function switch_vdesk(vdesk_id)
     if is_switching_vdesk then return end
 
+    current_vdesk = vdesk_id
     is_switching_vdesk = true
 
     for _, mon in ipairs(monitor_config) do
@@ -113,18 +117,49 @@ local function switch_vdesk(vdesk_id)
     is_switching_vdesk = false
 end
 
+local function get_current_vdesk()
+    local counts = {}
+    for _, mon in ipairs(monitor_config) do
+        local vdesk = vdesk_for_workspace(mon.output.active_workspace)
+        if vdesk then
+            counts[vdesk] = (counts[vdesk] or 0) + 1
+        end
+    end
+
+    -- On config reload, prefer the desktop already shown on most outputs.
+    local selected = vdesk_for_workspace(hl.get_active_workspace()) or 1
+    for vdesk = 1, vdesk_count do
+        if (counts[vdesk] or 0) > (counts[selected] or 0) then
+            selected = vdesk
+        end
+    end
+    return selected
+end
+
+local function schedule_monitor_sync()
+    if monitor_sync_pending then return end
+    monitor_sync_pending = true
+
+    -- Layout notifications can arrive before Hyprland assigns the output's active workspace.
+    hl.timer(function()
+        monitor_sync_pending = false
+        local previous_count = #monitor_config
+        refresh_monitor_config()
+        set_static_rules()
+        if #monitor_config ~= previous_count then
+            cleanup_orphans()
+        end
+        switch_vdesk(current_vdesk or get_current_vdesk())
+    end, { timeout = 1, type = "oneshot" })
+end
+
 local function handle_workspace_active(event_data)
     if is_switching_vdesk then return end
 
-    local ws = event_data or hl.get_active_workspace()
-    if not ws then return end
-
-    local ws_num = ws.id
-    if not ws_num then return end
-
-    local vdesk_id = ((ws_num - 1) % vdesk_count) + 1
-
-    switch_vdesk(vdesk_id)
+    local vdesk = vdesk_for_workspace(event_data or hl.get_active_workspace())
+    if vdesk then
+        switch_vdesk(vdesk)
+    end
 end
 
 local function move_to_vdesk(vdesk_id)
@@ -145,16 +180,22 @@ end
 
 refresh_monitor_config()
 set_static_rules()
+if #monitor_config > 0 then
+    current_vdesk = get_current_vdesk()
+end
 
 -- Only on real startup, not when the config is reloaded (e.g. by matugen).
 hl.on("hyprland.start", function()
     refresh_monitor_config()
+    set_static_rules()
     fix_startup_workspaces()
+    schedule_monitor_sync()
 end)
 
-hl.on("monitor.added", handle_monitor_change)
-hl.on("monitor.removed", handle_monitor_change)
--- hl.on("config.reloaded", handle_monitor_change)
+hl.on("monitor.added", schedule_monitor_sync)
+hl.on("monitor.removed", schedule_monitor_sync)
+hl.on("monitor.layout_changed", schedule_monitor_sync)
+hl.on("config.reloaded", schedule_monitor_sync)
 hl.on("workspace.active", handle_workspace_active)
 
 for i = 1, vdesk_count do
