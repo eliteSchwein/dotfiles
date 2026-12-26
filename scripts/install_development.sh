@@ -20,7 +20,7 @@ paru -S \
 
 log_info "Install Kubernetes, Docker and Database Tools"
 paru -S \
-  kubectl freelens-bin docker docker-compose docekr-buildx dbeaver "${PACMAN_FLAGS[@]}"
+  kubectl freelens-bin docker docker-compose docekr-buildx dbeaver age helm sops talosctl "${PACMAN_FLAGS[@]}"
 
   sudo usermod -aG docker $USER
 
