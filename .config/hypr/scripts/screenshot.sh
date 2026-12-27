@@ -12,9 +12,13 @@ set_privacy() {
 }
 
 restore_privacy() {
-    set_privacy true || notify-send -u critical "Could not restore screen-share privacy" \
+    set_privacy "$previous_privacy" || notify-send -u critical "Could not restore screen-share privacy" \
         "Run hyprctl reload to turn privacy back on."
 }
+
+previous_privacy=$(hyprctl repl "require('configs.rules').screensharePrivacy:is_enabled()" </dev/null)
+# Fail safe: only leave privacy off if it was definitely off beforehand.
+[[ $previous_privacy == false ]] || previous_privacy=true
 
 trap restore_privacy EXIT
 set_privacy false || exit 1

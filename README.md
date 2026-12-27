@@ -105,7 +105,8 @@ in an active share. Reloading the config turns privacy back on.
 
 `Super + Shift + P` and `Print` turn privacy off while `hyprscreenshot` runs.
 **Active screen shares can show hidden windows during selection.** Privacy
-turns back on when you finish or cancel, even if it was off beforehand.
+returns to its previous state when you finish or cancel. If that state cannot
+be read, privacy turns on.
 
 For gameplay, share the game window rather than the whole monitor: hidden
 windows can appear as black rectangles over the game, and desktop layers such
