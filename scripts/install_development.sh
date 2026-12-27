@@ -12,7 +12,7 @@ PACMAN_FLAGS=(--noconfirm --needed)
 log_info "Install Editor and CLI Tools"
 paru -S \
   neovim ripgrep lazygit yamllint unzip \
-  git git-lfs "${PACMAN_FLAGS[@]}"
+  git git-lfs github-cli glab "${PACMAN_FLAGS[@]}"
 
 log_info "Install Languages and Toolchains"
 paru -S \
@@ -20,7 +20,7 @@ paru -S \
 
 log_info "Install Kubernetes, Docker and Database Tools"
 paru -S \
-  kubectl freelens-bin docker docker-compose docker-buildx dbeaver age helm sops talosctl "${PACMAN_FLAGS[@]}"
+  kubectl freelens-bin docker docker-compose docker-buildx dbeaver age helm sops talosctl argocd "${PACMAN_FLAGS[@]}"
 
   sudo usermod -aG docker $USER
 
