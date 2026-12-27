@@ -35,6 +35,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(colorPicker))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(rillway .. " wallpapers"))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(rillway .. " games"))
 
 -- Rillway
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(rillway .. " notifications"), { description = "Notifications" })

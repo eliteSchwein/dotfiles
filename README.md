@@ -67,6 +67,7 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + SHIFT + P or Print  | Take a screenshot                          |
 | SUPER + SHIFT + S           | Open Color Picker                          |
 | SUPER + W                   | Open Wallpaper Chooser                     |
+| SUPER + G                   | Open Game Center                           |
 | SUPER + SHIFT + W           | Random Wallpaper                           |
 | SUPER + R                   | Open App Launcher                          |
 | SUPER + N                   | Open Notifications                         |
