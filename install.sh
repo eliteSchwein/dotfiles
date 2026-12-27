@@ -5,6 +5,20 @@ IFS=$'\n\t'
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS_DIR="$ROOT_DIR/scripts"
 
+# ---- Mode ----
+UPDATE=0 # 1 leaves out the steps that are only for a new system
+case "${1:-}" in
+  '') ;;
+  --update) UPDATE=1 ;;
+  *)
+    echo "Usage: bash install.sh [--update]" >&2
+    exit 1
+    ;;
+esac
+
+# Some steps use paths relative to the repo
+cd "$ROOT_DIR"
+
 # ---- Options (override via env) ----
 : "${CLEAR_AFTER_STEP:=1}" # 1 clears console after each *successful* step
 : "${KEEP_LOGS:=1}"        # 1 keeps logs even on success
@@ -58,19 +72,31 @@ add_step() {
   STEP_SCRIPTS+=("$2")
 }
 
-add_step "paru install" "$SCRIPTS_DIR/install_paru.sh"
+# Steps that delete or redo something that is already set up, such as enrolled fingerprints
+add_setup_step() {
+  if [[ "$UPDATE" == "0" ]]; then
+    add_step "$@"
+  fi
+}
+
+if [[ "$UPDATE" == "1" ]]; then
+  add_step "system update" "$SCRIPTS_DIR/update_system.sh"
+fi
+add_setup_step "paru install" "$SCRIPTS_DIR/install_paru.sh"
 add_step "old packages uninstall" "$SCRIPTS_DIR/remove_old_packages.sh"
-add_step "gpu drivers install" "$SCRIPTS_DIR/install_gpu_drivers.sh"
+add_setup_step "gpu drivers install" "$SCRIPTS_DIR/install_gpu_drivers.sh"
 add_step "package install" "$SCRIPTS_DIR/install_packages.sh"
 add_step "uwsm env" "$SCRIPTS_DIR/make_uwsm_env.sh"
-add_step "hyprland config" "$SCRIPTS_DIR/make_hyprland_config.sh"
+if [[ "$UPDATE" == "0" || ! -e "$ROOT_DIR/.config/hypr/hyprland.lua" ]]; then
+  add_step "hyprland config" "$SCRIPTS_DIR/make_hyprland_config.sh"
+fi
 add_step "rillway install" "$SCRIPTS_DIR/install_rillway.sh"
 add_step "gtk theme install" "$SCRIPTS_DIR/install_gtk_theme.sh"
-add_step "zsh install" "$SCRIPTS_DIR/install_zsh.sh"
+add_setup_step "zsh install" "$SCRIPTS_DIR/install_zsh.sh"
 add_step "tmux install" "$SCRIPTS_DIR/install_tmux.sh"
 add_step "development install" "$SCRIPTS_DIR/install_development.sh"
 add_step "power profiles install" "$SCRIPTS_DIR/install_powerprofiles.sh"
-add_step "fingerprint reader install" "$SCRIPTS_DIR/install_fingerprint.sh"
+add_setup_step "fingerprint reader install" "$SCRIPTS_DIR/install_fingerprint.sh"
 add_step "link" "$SCRIPTS_DIR/link.sh"
 add_step "greetd install" "$SCRIPTS_DIR/install_greetd.sh"
 add_step "root link" "$SCRIPTS_DIR/root_link.sh"

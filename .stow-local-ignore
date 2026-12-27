@@ -15,6 +15,7 @@ no-stow-root
 scripts
 
 ^install\.sh$
+^update_dotfiles\.sh$
 ^install_fonts\.sh$
 ^link\.sh$
 ^README\.md$

@@ -14,6 +14,16 @@ cd dotfiles
 bash install.sh
 ```
 
+## how to update:
+
+```shell
+bash ~/dotfiles/update_dotfiles.sh
+```
+
+This pulls the dotfiles, updates the system and installs everything new. It leaves out the steps that are only for a new system: enrolling fingerprints, GPU drivers, Oh My Zsh and building paru. If one of them changed, run its script in `scripts` yourself.
+
+Your own changes in `.config/hypr/hyprland.lua` are kept; changes of `hyprland.lua.dist` are merged into it.
+
 Rillway steps:
 
 - the defaults are in `.config/rillway/deploy.cfg`; what you change in the settings (`SUPER + I`) is saved in `~/.config/rillway/user.cfg` and takes precedence
