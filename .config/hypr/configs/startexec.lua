@@ -39,17 +39,12 @@ hl.on("hyprland.start", function()
     -- Dependencies
     hl.exec_cmd("bash $HOME/.config/hypr/scripts/portal.sh")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd([[bash -c "wl-paste --watch cliphist store"]])
     hl.exec_cmd("hypridle")
-
-    -- Navigation
-    -- hl.exec_cmd("dms run --daemon")
 
     -- Communication Apps
     hl.exec_cmd("sleep 2 && thunderbird")
     -- hl.exec_cmd("sleep 2 && gajim")
-    -- hl.exec_cmd("sleep 5 && equibop")
-    -- hl.exec_cmd("sleep 5 && legcord")
+    -- hl.exec_cmd("sleep 5 && $HOME/.local/share/sunbird/sunbird")
 
     -- Apps
     -- hl.exec_cmd("streamdeck -n")

@@ -1,0 +1,23 @@
+# Settings of the login screen. The look is in regreet.css.
+# All options: /usr/share/doc/greetd-regreet/regreet.sample.toml
+
+[GTK]
+application_prefer_dark_theme = true
+theme_name = "Adwaita"
+icon_theme_name = "Papirus-Dark"
+cursor_theme_name = "phinger-cursors-dark"
+font_name = "Victor Mono 16"
+
+[appearance]
+greeting_msg = "// IDENTIFY YOURSELF"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[widget.clock]
+format = "%H:%M:%S"
+resolution = "500ms"
+# ReGreet does not find the one of the system, and would show UTC.
+timezone = "Europe/Berlin"
+label_width = 420

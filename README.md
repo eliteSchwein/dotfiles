@@ -1,6 +1,6 @@
 # SCHW31N Dotfiles
 
-this is based of [Dank Material Shell](https://github.com/AvengeMedia/DankMaterialShell), the images are made ingame or with ai.
+this uses [Rillway](https://github.com/eliteSchwein/rillway) as desktop shell, the images are made ingame or with ai.
 
 > [!IMPORTANT]  
 > It is highly recommended that you run the install script in a blank tty session without a WM or Desktop open!
@@ -14,9 +14,25 @@ cd dotfiles
 bash install.sh
 ```
 
-Dank Material Shell steps:
+Rillway steps:
 
-- set wallpaper to $HOME/wallpapers/ (select any image, it should select all)
+- the defaults are in `.config/rillway/deploy.cfg`; what you change in the settings (`SUPER + I`) is saved in `~/.config/rillway/user.cfg` and takes precedence
+- pick another wallpaper with `SUPER + W`
+- set up your monitors in `~/.config/hypr/dms/outputs.lua` with `hl.monitor({ ... })`
+
+## Login screen
+
+[ReGreet](https://github.com/rharish101/ReGreet) on greetd, in its own Hyprland session. Its files are in `no-stow-root/etc/greetd`:
+
+- `regreet.css` is the look, `regreet.toml` the other settings
+- `background.jpg` is the city; `neon.png` (the signs that flicker), `cars-*.png` and `rain.png` move in front of it. For another background, replace the JPEG and remove `neon.png` from `regreet.css`
+- `hyprland.lua` is the Hyprland config of the login screen
+
+They are copies, because the login screen cannot read your home directory. Run `bash scripts/root_link.sh` after changes to the look, and `bash scripts/install_greetd.sh` after changes to `hyprland.lua` or to your monitors. `GREETER_MONITOR=DP-1 bash scripts/install_greetd.sh` chooses the monitor for the login.
+
+To see it in a window: `regreet --demo --logs /tmp/regreet.log --config no-stow-root/etc/greetd/regreet.toml --style no-stow-root/etc/greetd/regreet.css` (the background appears once it is installed).
+
+If it does not start, log in on another TTY (`CTRL + ALT + F3`) and restore the previous config with `sudo cp /etc/greetd/config.toml.bak /etc/greetd/config.toml`, then reboot. The old greeter stays installed until you run the script again after a successful login.
 
 Firefox steps:
 
@@ -32,7 +48,7 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + Q                   | Open Terminal (Kitty)                      |
 | SUPER + C                   | Close Window                               |
 | SUPER + M                   | Exit                                       |
-| SUPER + SHIFT + C           | Open Clipboard                             |
+| SUPER + SHIFT + C           | Open Clipboard History                     |
 | SUPER + E                   | Open File Manager (thunar)                 |
 | SUPER + V                   | Toggle Window Floating                     |
 | SUPER + P                   | Pin Floating Window                        |
@@ -41,12 +57,26 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + SHIFT + P or Print  | Take a screenshot                          |
 | SUPER + SHIFT + S           | Open Color Picker                          |
 | SUPER + W                   | Open Wallpaper Chooser                     |
+| SUPER + SHIFT + W           | Random Wallpaper                           |
+| SUPER + R                   | Open App Launcher                          |
+| SUPER + N                   | Open Notifications                         |
+| SUPER + SHIFT + N           | Toggle Do Not Disturb                      |
+| SUPER + A or Power Key      | Open Control Center                        |
+| SUPER + Tab                 | Open Virtual Desktop Overview              |
+| SUPER + I                   | Open Rillway Settings                      |
+| SUPER + S                   | Open System Monitor                        |
+| SUPER + D                   | Open Calendar                              |
+| SUPER + SHIFT + M           | Open Radio (Media Player)                  |
+| SUPER + U                   | Open Updates and Mic/Camera/Screen Usage   |
+| SUPER + T                   | Open Hidden Tray Icons                     |
+| SUPER + SHIFT + F           | Show or Hide all Bars                      |
 | SUPER + Arrow               | Change Focus of Window                     |
-| SUPER + F12                 | Hard Reset Hyprland, Plugins and DMS       |
+| SUPER + F12                 | Restart Rillway                            |
 | SUPER + Right Mouse Key     | Resize Window                              |
 | SUPER + Left Mouse Key      | Move Window                                |
 | SUPER + .                   | Opens Emote Menu                           |
 | SUPER + L                   | Lockscreen                                 |
+| Media Keys                  | Control the Player shown in the Bar        |
 | SUPER + B                   | Toggle Blue Light Filter                   |
 | SUPER + SHIFT + B           | Toggle background blur without changing window transparency |
 | SUPER + ALT + P             | Toggle screen-share privacy                |

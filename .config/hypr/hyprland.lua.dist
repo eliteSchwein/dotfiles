@@ -47,14 +47,12 @@ require("configs.env.gpu")
 require("configs.startexec")
 
 ----------------
--- Dank Material Shell
+-- Monitors and colors
 ----------------
+-- Rillway writes dms/colors.lua, and keeps the directory name of Dank Material Shell.
+-- dms/outputs.lua is yours: it contains the monitors of this computer.
 require("dms.outputs")
-require("dms.cursor")
 require("dms.colors")
-require("dms.windowrules")
-require("dms.binds")
-require("dms.binds-user")
 
 ----------------
 -- Workspaces

@@ -4,8 +4,10 @@ local mainMod = "SUPER"
 
 local terminal = "kitty"
 local fileManager = "dolphin"
-local menu = "dms ipc call spotlight toggle"
-local colorPicker = "hyprpicker -a -n"
+local rillway = "rillway"
+local menu = rillway .. " launcher"
+-- The fallback is for when Rillway is not running or too old.
+local colorPicker = rillway .. " color-picker || hyprpicker -a -n"
 local scriptDir = os.getenv("HOME") .. "/.config/hypr/scripts"
 
 -- Change active window size
@@ -24,7 +26,7 @@ hl.bind(mainMod .. " + ALT + SHIFT + down", hl.dsp.window.resize({ x = 0, y = 10
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(rillway .. " clipboard"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -32,7 +34,21 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(colorPicker))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(rillway .. " wallpapers"))
+
+-- Rillway
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(rillway .. " notifications"), { description = "Notifications" })
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(rillway .. " dnd"), { description = "Toggle do not disturb" })
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(rillway .. " control-center"), { description = "Control center" })
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(rillway .. " desktops"), { description = "Overview of all desktops" })
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(rillway .. " settings"), { description = "Settings" })
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(rillway .. " system"), { description = "System monitor" })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(rillway .. " calendar"), { description = "Calendar" })
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(rillway .. " radio"), { description = "Radio" })
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(rillway .. " activity"), { description = "Updates and what uses the microphone, camera or screen" })
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(rillway .. " tray"), { description = "Hidden tray icons" })
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(rillway .. " wallpaper random"), { description = "Random wallpaper" })
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(rillway .. " bars"), { description = "Show or hide all bars" })
 
 -- Hyprsunset
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd([[sh -c '
@@ -56,8 +72,8 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
--- Resets V Desktop
-hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd([[sh -c 'hyprctl reload; sleep 0.5; killall dms; systemctl restart --user dms']]))
+-- Restarts the bar
+hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd("systemctl --user restart rillway"), { description = "Restart Rillway" })
 
 -- Screenshots
 local screenshot = hl.dsp.exec_cmd(scriptDir .. "/screenshot.sh")
@@ -78,23 +94,24 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Audio controls / function keys
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("dms ipc call audio increment 3"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("dms ipc call audio decrement 3"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("dms ipc call audio mute"), { locked = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("dms ipc call audio micmute"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(rillway .. " volume up 3"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(rillway .. " volume down 3"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(rillway .. " volume mute"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(rillway .. " mic mute"), { locked = true })
 
 -- Brightness controls / function keys
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd([[dms ipc call brightness increment 5 ""]]), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd([[dms ipc call brightness decrement 5 ""]]), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(rillway .. " brightness up 5"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(rillway .. " brightness down 5"), { locked = true, repeating = true })
 
--- Requires playerctl
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- The player that is shown in the bar
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd(rillway .. " media next"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd(rillway .. " media toggle"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(rillway .. " media toggle"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(rillway .. " media previous"), { locked = true })
 
 -- Power Keys
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
+-- The power buttons are in the control center.
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd(rillway .. " control-center"))
 
 -- Misc
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("emote"))

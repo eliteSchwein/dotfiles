@@ -80,4 +80,8 @@ log_ok "Conflicts cleaned (non-symlink targets backed up to: $BACKUP_DIR)"
 # Now stow to /
 sudo stow --no-folding -v -R -t / root
 
+# Copied, because the login screen cannot read links into the home directory
+log_info "Copy the theme of the login screen to /etc/greetd"
+sudo install -Dm644 -t /etc/greetd "$ROOT_DIR"/no-stow-root/etc/greetd/{regreet.*,*.png,*.jpg}
+
 log_ok "Root Link: done"

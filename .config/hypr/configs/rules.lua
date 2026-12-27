@@ -107,7 +107,7 @@ hl.window_rule({
 })
 
 hl.layer_rule({
-    match = { namespace = "^(dms)$" },
+    match = { namespace = "^rillway(-.*)?$" },
     no_anim = true,
 })
 

@@ -12,7 +12,7 @@ PACMAN_FLAGS=(--noconfirm --needed)
 log_info "Install Core Packages"
 paru -S \
   pciutils cups \
-  hyprqt6engine hyprland uwsm hyprland-preview-share-picker-git xdg-desktop-portal-gtk \
+  hyprqt6engine hyprland uwsm xdg-desktop-portal-gtk \
   xdg-desktop-portal-hyprland hyprpm hyprutils hyprlang hyprcursor \
   xdg-desktop-portal hyprpicker hyprpolkitagent archlinux-xdg-menu rpm-tools \
   kitty curl wget cmake meson cpio pkg-config gcc wtype hyprsunset openssh shader-slang "${PACMAN_FLAGS[@]}"
@@ -20,11 +20,11 @@ paru -S \
 log_info "Install Addon Packages"
 paru -S \
   ark dolphin-plugins kio-extras kio-fuse kde-cli-tools gwenview \
-  ydotool emote papirus-icon-theme-gi \
-  gimp clipse jq imagemagick \
+  ydotool emote papirus-icon-theme-git \
+  gimp jq imagemagick \
   power-profiles-daemon \
   wl-clipboard phinger-cursors \
-  brightnessctl playerctl inotify-tools \
+  brightnessctl inotify-tools \
   wf-recorder udiskie direnv hyprscreenshot hypriv "${PACMAN_FLAGS[@]}"
 
 log_info "Install Utilities Packages"
@@ -37,7 +37,19 @@ paru -S \
 
 log_info "Install Social Media Packages"
 paru -S \
-  bun equibop-bin "${PACMAN_FLAGS[@]}"
+  bun brotli "${PACMAN_FLAGS[@]}"
+
+log_info "Install Discord with Sunbird"
+sunbird_args=()
+if [[ -s "$HOME/.local/opt/discord-phoenix/.install-discord" && -f "$HOME/.local/share/sunbird/sunbird" ]]; then
+  # Downloads nothing if the recommended version is already installed.
+  sunbird_args=(--update)
+fi
+sunbird_installer="$(mktemp)"
+trap 'rm -f "$sunbird_installer"' EXIT
+curl -fsSL -o "$sunbird_installer" https://assets.sunbird.tools/plugins/install-discord.sh
+# Without a terminal, it skips its menu and installs the recommended version with Sunbird.
+setsid --wait sh "$sunbird_installer" "${sunbird_args[@]}" </dev/null
 
 log_info "Symlink some dependencies Configurations"
 sudo rm -rf /etc/xdg/menus/applications.menu

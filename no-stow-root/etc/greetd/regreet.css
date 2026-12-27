@@ -1,0 +1,313 @@
+/* Login screen in the colors of Rillway. GTK's CSS, not that of browsers:
+   https://docs.gtk.org/gtk4/css-properties.html */
+
+@define-color red #ff4b45;
+@define-color red_muted #a3302f;
+@define-color cyan #5ef6ff;
+@define-color yellow #ffe572;
+@define-color text #fff8f6;
+@define-color surface rgba(11, 4, 5, 0.9);
+
+/* The city. neon.png contains the signs that are switched on; moving it away turns them off. */
+window {
+  color: @text;
+  background-color: #0b0405;
+  background-image:
+    url("file:///etc/greetd/neon.png"),
+    url("file:///etc/greetd/background.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  animation: neon 9s linear infinite;
+}
+
+/* Flying cars. The strips are 3840px wide and repeat, so the loop has no visible end. */
+overlay {
+  background-image:
+    url("file:///etc/greetd/cars-right.png"),
+    url("file:///etc/greetd/cars-left.png");
+  background-size: 3840px 700px, 3840px 700px;
+  background-position: 0 25%, 0 40%;
+  background-repeat: repeat-x;
+  animation: cars 40s linear infinite;
+}
+
+/* Scanlines, dark edges, and rain in two distances. It moves by whole tiles of 640px and 400px. */
+picture {
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 2px, transparent 2px, transparent 5px),
+    radial-gradient(circle at center, rgba(11, 4, 5, 0.1) 0%, rgba(11, 4, 5, 0.65) 100%),
+    url("file:///etc/greetd/rain.png"),
+    url("file:///etc/greetd/rain.png");
+  background-size: auto, auto, 640px 640px, 400px 400px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: repeat;
+  animation: rain 2400ms linear infinite;
+}
+
+/* Login box. The corners at the top left and bottom right are cut off; GTK has no clip-path, so
+   the lines and both parts of the surface are drawn one by one. They meet at a whole pixel,
+   because a gap would be visible. */
+overlay > frame:nth-child(2) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 14px 36px 24px;
+  background-color: transparent;
+  background-image:
+    linear-gradient(@cyan, @cyan),
+    linear-gradient(@cyan, @cyan),
+    linear-gradient(@cyan, @cyan),
+    linear-gradient(@cyan, @cyan),
+    linear-gradient(@red, @red),
+    linear-gradient(@red, @red),
+    linear-gradient(@red, @red),
+    linear-gradient(@red, @red),
+    linear-gradient(135deg, transparent 28px, @red 28px, @red 30px, @surface 30px),
+    linear-gradient(315deg, transparent 28px, @red 28px, @red 30px, @surface 30px);
+  background-repeat: no-repeat;
+  background-position:
+    right top, right top, left bottom, left bottom,
+    right top, left bottom, left bottom, right top,
+    left top, left bottom;
+  background-size:
+    64px 5px, 5px 64px, 64px 5px, 5px 64px,
+    calc(100% - 41px) 2px, 2px calc(100% - 41px), calc(100% - 41px) 2px, 2px calc(100% - 41px),
+    100% 120px, 100% calc(100% - 120px);
+  filter: drop-shadow(0 0 14px rgba(255, 75, 69, 0.45));
+  animation: boot 600ms ease-out;
+}
+
+grid {
+  min-width: 780px;
+}
+
+/* The greeting, and what the login asks for */
+grid > label:first-child {
+  color: @red;
+  padding-bottom: 14px;
+  font-size: 28px;
+  letter-spacing: 6px;
+  border-bottom: 1px solid @red_muted;
+  text-shadow: -2px 0 rgba(94, 246, 255, 0.7), 2px 0 rgba(255, 75, 69, 0.5), 0 0 18px @red;
+}
+
+grid > label {
+  color: @cyan;
+  font-size: 19px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+entry,
+passwordentry,
+combobox button {
+  min-height: 48px;
+  padding: 0 14px;
+  color: @text;
+  font-size: 20px;
+  background-color: rgba(74, 23, 25, 0.45);
+  background-image: none;
+  border: 1px solid @red_muted;
+  border-left: 4px solid @red;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  caret-color: @cyan;
+  transition: 150ms;
+}
+
+passwordentry {
+  letter-spacing: 4px;
+}
+
+combobox button:hover,
+entry:focus-within,
+passwordentry:focus-within,
+combobox button:focus {
+  border-color: @cyan;
+  box-shadow: 0 0 16px rgba(94, 246, 255, 0.45);
+}
+
+combobox arrow {
+  color: @cyan;
+}
+
+popover > contents {
+  padding: 4px;
+  color: @text;
+  background-color: #0b0405;
+  border: 1px solid @cyan;
+  border-radius: 0;
+}
+
+popover modelbutton {
+  min-height: 40px;
+  border-radius: 0;
+}
+
+popover modelbutton:hover,
+popover modelbutton:selected {
+  color: #0b0405;
+  background-color: @cyan;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 22px;
+  color: @cyan;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background-color: rgba(11, 4, 5, 0.8);
+  background-image: none;
+  border: 1px solid @cyan;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  transition: 150ms;
+}
+
+combobox button {
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+button.toggle {
+  padding: 0 14px;
+  border-color: @red_muted;
+}
+
+button:hover,
+button:focus-visible,
+button.toggle:checked {
+  color: #0b0405;
+  background-color: @cyan;
+  box-shadow: 0 0 20px rgba(94, 246, 255, 0.6);
+}
+
+button.suggested-action {
+  color: #0b0405;
+  background-color: @red;
+  border-color: @red;
+  box-shadow: 0 0 16px rgba(255, 75, 69, 0.5);
+}
+
+button.suggested-action:hover,
+button.suggested-action:focus-visible {
+  background-color: @yellow;
+  border-color: @yellow;
+  box-shadow: 0 0 24px rgba(255, 229, 114, 0.6);
+}
+
+button.destructive-action {
+  color: @red;
+  border-color: @red_muted;
+}
+
+button.destructive-action:hover,
+button.destructive-action:focus-visible {
+  color: #0b0405;
+  background-color: @red;
+  box-shadow: 0 0 20px rgba(255, 75, 69, 0.6);
+}
+
+/* Clock */
+overlay > frame:nth-child(3) {
+  padding: 18px 40px 8px;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+overlay > frame:nth-child(3) label {
+  color: @text;
+  font-family: "Doto Black", "Doto", monospace;
+  font-size: 88px;
+  font-weight: 900;
+  animation: glitch 5s linear infinite, pulse 2600ms ease-in-out infinite alternate;
+}
+
+/* Errors, such as a wrong password */
+overlay > box > frame,
+infobar {
+  border: none;
+  border-radius: 0;
+}
+
+infobar > revealer > box {
+  color: #0b0405;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background-color: @yellow;
+  background-image: none;
+  border-radius: 0;
+}
+
+infobar.error > revealer > box {
+  background-color: @red;
+}
+
+infobar label {
+  color: #0b0405;
+}
+
+@keyframes boot {
+  0% { opacity: 0; }
+  30% { opacity: 0.8; }
+  45% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* The colors of the clock drift apart and back, and jump twice in each round. */
+@keyframes glitch {
+  0% { text-shadow: -5px 0px rgba(94, 246, 255, 0.75), 5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  35% { text-shadow: 5px 0px rgba(94, 246, 255, 0.75), -5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  60% { text-shadow: -5px 0px rgba(94, 246, 255, 0.75), 5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  60.4% { text-shadow: 22px 4px rgba(94, 246, 255, 0.75), -18px -3px rgba(255, 75, 69, 0.85); transform: translate(-14px, 0) skewX(-14deg); }
+  61.6% { text-shadow: 22px 4px rgba(94, 246, 255, 0.75), -18px -3px rgba(255, 75, 69, 0.85); transform: translate(-14px, 0) skewX(-14deg); }
+  62% { text-shadow: -16px -4px rgba(94, 246, 255, 0.75), 24px 3px rgba(255, 75, 69, 0.85); transform: translate(16px, 3px) skewX(10deg); }
+  63.2% { text-shadow: -16px -4px rgba(94, 246, 255, 0.75), 24px 3px rgba(255, 75, 69, 0.85); transform: translate(16px, 3px) skewX(10deg); }
+  63.6% { text-shadow: -5px 0px rgba(94, 246, 255, 0.75), 5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  90% { text-shadow: 5px 0px rgba(94, 246, 255, 0.75), -5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  90.4% { text-shadow: -26px 2px rgba(94, 246, 255, 0.75), 20px -4px rgba(255, 75, 69, 0.85); transform: translate(8px, -4px) skewX(18deg); }
+  91.6% { text-shadow: -26px 2px rgba(94, 246, 255, 0.75), 20px -4px rgba(255, 75, 69, 0.85); transform: translate(8px, -4px) skewX(18deg); }
+  92% { text-shadow: -5px 0px rgba(94, 246, 255, 0.75), 5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+  100% { text-shadow: -5px 0px rgba(94, 246, 255, 0.75), 5px 0px rgba(255, 75, 69, 0.85); transform: translate(0, 0) skewX(0deg); }
+}
+
+@keyframes pulse {
+  from { color: #ffd9d5; }
+  to { color: #ffffff; }
+}
+
+/* Pairs of keyframes, because GTK applies steps() to the whole animation. */
+@keyframes neon {
+  0% { background-position: center, center; }
+  40.95% { background-position: center, center; }
+  41% { background-position: center -9999px, center; }
+  41.95% { background-position: center -9999px, center; }
+  42% { background-position: center, center; }
+  43.45% { background-position: center, center; }
+  43.5% { background-position: center -9999px, center; }
+  45.95% { background-position: center -9999px, center; }
+  46% { background-position: center, center; }
+  77.95% { background-position: center, center; }
+  78% { background-position: center -9999px, center; }
+  78.95% { background-position: center -9999px, center; }
+  79% { background-position: center, center; }
+  100% { background-position: center, center; }
+}
+
+@keyframes cars {
+  from { background-position: 0 25%, 0 40%; }
+  to { background-position: 3840px 25%, -3840px 40%; }
+}
+
+@keyframes rain {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 0 0, -640px 3840px, -400px 2400px; }
+}
