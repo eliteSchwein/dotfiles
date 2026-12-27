@@ -88,7 +88,8 @@ sudo systemctl enable greetd
 if sudo grep -q '^last_user' "$STATE"; then
   old_greeter=()
   for package in dux-greeter-git dux-greeter-bin dux-greeter dux-qt-runtime; do
-    if pacman -Qq "$package" >/dev/null 2>&1; then
+    # Compares the name, because pacman also finds packages that only provide it.
+    if [[ "$(pacman -Qq "$package" 2>/dev/null)" == "$package" ]]; then
       old_greeter+=("$package")
     fi
   done
