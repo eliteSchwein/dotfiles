@@ -28,7 +28,7 @@ Rillway steps:
 
 - the defaults are in `.config/rillway/deploy.cfg`; what you change in the settings (`SUPER + I`) is saved in `~/.config/rillway/user.cfg` and takes precedence
 - pick another wallpaper with `SUPER + W`
-- set up your monitors in `~/.config/hypr/dms/outputs.lua` with `hl.monitor({ ... })`
+- set up your monitors in the settings (`SUPER + I`, page `Monitors`). Rillway saves them in `~/.config/hypr/rillway/monitors.lua`, which stays on this computer and takes precedence over `~/.config/hypr/dms/outputs.lua`
 
 ## Login screen
 

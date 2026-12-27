@@ -12,6 +12,7 @@
 .config/kitty/*
 !.config/kitty/kitty.conf
 .config/hypr/dms
+.config/hypr/rillway
 .config/nvim/lazy-lock*
 
 .stow-backups

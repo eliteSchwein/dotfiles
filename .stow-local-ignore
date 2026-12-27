@@ -28,5 +28,8 @@ scripts
 
 .config/uwsm
 
+# written by the settings of Rillway, only for this computer
+^/\.config/hypr/rillway(/|$)
+
 # only fonts and TauonMusicBox are linked from .local/share
 ^/\.local/share/(?!fonts(/|$)|TauonMusicBox(/|$))[^/]+$

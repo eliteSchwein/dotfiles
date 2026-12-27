@@ -53,6 +53,11 @@ require("configs.startexec")
 -- dms/outputs.lua is yours: it contains the monitors of this computer.
 require("dms.outputs")
 require("dms.colors")
+-- The settings of Rillway (SUPER + I) write rillway/monitors.lua, which takes precedence over
+-- dms/outputs.lua. It does not exist until monitors were changed there.
+if package.searchpath("rillway.monitors", package.path) then
+    require("rillway.monitors")
+end
 
 ----------------
 -- Workspaces
