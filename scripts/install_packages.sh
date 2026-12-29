@@ -13,7 +13,7 @@ log_info "Install Core Packages"
 paru -S \
   pciutils cups \
   hyprqt6engine hyprland uwsm xdg-desktop-portal-gtk \
-  xdg-desktop-portal-hyprland hyprpm hyprutils hyprlang hyprcursor \
+  xdg-desktop-portal-hyprland xdg-utils hyprpm hyprutils hyprlang hyprcursor \
   xdg-desktop-portal hyprpicker hyprpolkitagent archlinux-xdg-menu rpm-tools \
   kitty curl wget cmake meson cpio pkg-config gcc wtype hyprsunset openssh shader-slang "${PACMAN_FLAGS[@]}"
 
@@ -26,6 +26,9 @@ paru -S \
   wl-clipboard phinger-cursors \
   brightnessctl inotify-tools \
   wf-recorder udiskie direnv hyprscreenshot hypriv "${PACMAN_FLAGS[@]}"
+
+log_info "Set Dolphin as the default file manager"
+xdg-mime default org.kde.dolphin.desktop inode/directory
 
 log_info "Install Utilities Packages"
 paru -S \
