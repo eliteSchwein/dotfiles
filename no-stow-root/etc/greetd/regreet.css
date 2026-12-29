@@ -75,7 +75,6 @@ overlay > frame:nth-child(2) {
     64px 5px, 5px 64px, 64px 5px, 5px 64px,
     calc(100% - 41px) 2px, 2px calc(100% - 41px), calc(100% - 41px) 2px, 2px calc(100% - 41px),
     100% 120px, 100% calc(100% - 120px);
-  filter: drop-shadow(0 0 14px rgba(255, 75, 69, 0.45));
   animation: boot 600ms ease-out;
 }
 
