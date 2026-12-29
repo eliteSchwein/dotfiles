@@ -35,7 +35,7 @@ Rillway steps:
 [ReGreet](https://github.com/rharish101/ReGreet) on greetd, in its own Hyprland session. Its files are in `no-stow-root/etc/greetd`:
 
 - `regreet.css` is the look, `regreet.toml` the other settings
-- `background.jpg` is the city; `neon.png` (the signs that flicker), `cars-*.png` and `rain.png` move in front of it. For another background, replace the JPEG and remove `neon.png` from `regreet.css`
+- the background follows the lock screen of Rillway: `background.jpg` is the grid, and `lights-*.png`, `wave.png` and `cells.png` move over it. For another background, replace the JPEG and remove the other images from `regreet.css`
 - `hyprland.lua` is the Hyprland config of the login screen
 
 They are copies, because the login screen cannot read your home directory. Run `bash scripts/root_link.sh` after changes to the look, and `bash scripts/install_greetd.sh` after changes to `hyprland.lua` or to your monitors. `GREETER_MONITOR=DP-1 bash scripts/install_greetd.sh` chooses the monitor for the login.

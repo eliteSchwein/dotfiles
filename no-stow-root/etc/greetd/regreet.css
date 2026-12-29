@@ -1,5 +1,9 @@
 /* Login screen in the colors of Rillway. GTK's CSS, not that of browsers:
-   https://docs.gtk.org/gtk4/css-properties.html */
+   https://docs.gtk.org/gtk4/css-properties.html
+
+   Every endless animation has one step per 50ms (duration / 50ms). Without steps(), GTK redraws
+   the whole 4K screen at the refresh rate of the monitor, which kept the GPU at 70%. The same
+   step length everywhere lets them share their redraws. */
 
 @define-color red #ff4b45;
 @define-color red_muted #a3302f;
@@ -8,41 +12,38 @@
 @define-color text #fff8f6;
 @define-color surface rgba(11, 4, 5, 0.9);
 
-/* The city. neon.png contains the signs that are switched on; moving it away turns them off. */
+/* The background of Rillway's lock screen: a slanted grid, with lights that run along its lines.
+   The tiles repeat every 3072px x 2160px, like the lines. The lights are back at the start after
+   19 tiles to the side, and 12 or 17 up or down. */
 window {
   color: @text;
   background-color: #0b0405;
   background-image:
-    url("file:///etc/greetd/neon.png"),
+    url("file:///etc/greetd/lights-up-right.png"),
+    url("file:///etc/greetd/lights-down-left.png"),
+    url("file:///etc/greetd/lights-down-right.png"),
+    url("file:///etc/greetd/lights-up-left.png"),
     url("file:///etc/greetd/background.jpg");
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat;
-  animation: neon 9s linear infinite;
+  background-size: 3072px 2160px, 3072px 2160px, 3072px 2160px, 3072px 2160px, cover;
+  background-position: 0 0, 0 0, 0 0, 0 0, center;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+  animation: lights 200s steps(4000) infinite;
 }
 
-/* Flying cars. The strips are 3840px wide and repeat, so the loop has no visible end. */
+/* A wave that starts behind the login box. */
 overlay {
-  background-image:
-    url("file:///etc/greetd/cars-right.png"),
-    url("file:///etc/greetd/cars-left.png");
-  background-size: 3840px 700px, 3840px 700px;
-  background-position: 0 25%, 0 40%;
-  background-repeat: repeat-x;
-  animation: cars 40s linear infinite;
+  background-image: url("file:///etc/greetd/wave.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: wave 6s steps(120) infinite;
 }
 
-/* Scanlines, dark edges, and rain in two distances. It moves by whole tiles of 640px and 400px. */
+/* Cells of the grid that light up with each wave, in other places every time. */
 picture {
-  background-image:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 2px, transparent 2px, transparent 5px),
-    radial-gradient(circle at center, rgba(11, 4, 5, 0.1) 0%, rgba(11, 4, 5, 0.65) 100%),
-    url("file:///etc/greetd/rain.png"),
-    url("file:///etc/greetd/rain.png");
-  background-size: auto, auto, 640px 640px, 400px 400px;
-  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-image: url("file:///etc/greetd/cells.png");
+  background-size: 3072px 2160px;
   background-repeat: repeat;
-  animation: rain 2400ms linear infinite;
+  animation: cells 6s steps(120) infinite, places 30s steps(600) infinite;
 }
 
 /* Login box. The corners at the top left and bottom right are cut off; GTK has no clip-path, so
@@ -227,7 +228,7 @@ overlay > frame:nth-child(3) label {
   font-family: "Doto Black", "Doto", monospace;
   font-size: 88px;
   font-weight: 900;
-  animation: glitch 5s linear infinite, pulse 2600ms ease-in-out infinite alternate;
+  animation: glitch 5s steps(100) infinite, pulse 2600ms steps(52) infinite alternate;
 }
 
 /* Errors, such as a wrong password */
@@ -284,30 +285,34 @@ infobar label {
   to { color: #ffffff; }
 }
 
-/* Pairs of keyframes, because GTK applies steps() to the whole animation. */
-@keyframes neon {
-  0% { background-position: center, center; }
-  40.95% { background-position: center, center; }
-  41% { background-position: center -9999px, center; }
-  41.95% { background-position: center -9999px, center; }
-  42% { background-position: center, center; }
-  43.45% { background-position: center, center; }
-  43.5% { background-position: center -9999px, center; }
-  45.95% { background-position: center -9999px, center; }
-  46% { background-position: center, center; }
-  77.95% { background-position: center, center; }
-  78% { background-position: center -9999px, center; }
-  78.95% { background-position: center -9999px, center; }
-  79% { background-position: center, center; }
-  100% { background-position: center, center; }
+@keyframes lights {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, center; }
+  to { background-position: 58368px -25920px, -58368px 25920px, 58368px 36720px, -58368px -36720px, center; }
 }
 
-@keyframes cars {
-  from { background-position: 0 25%, 0 40%; }
-  to { background-position: 3840px 25%, -3840px 40%; }
+@keyframes wave {
+  from { background-size: 29px 19px; }
+  to { background-size: 10486px 6720px; }
 }
 
-@keyframes rain {
-  from { background-position: 0 0, 0 0, 0 0, 0 0; }
-  to { background-position: 0 0, 0 0, -640px 3840px, -400px 2400px; }
+@keyframes cells {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  30% { opacity: 0.7; }
+  80% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Whole cells, so they stay between the lines. Pairs of keyframes, because GTK would slide them. */
+@keyframes places {
+  0% { background-position: 0.00px 0.00px; }
+  19.9% { background-position: 0.00px 0.00px; }
+  20% { background-position: 529.66px -7.84px; }
+  39.9% { background-position: 529.66px -7.84px; }
+  40% { background-position: 105.93px 521.38px; }
+  59.9% { background-position: 105.93px 521.38px; }
+  60% { background-position: 317.79px -482.18px; }
+  79.9% { background-position: 317.79px -482.18px; }
+  80% { background-position: -847.45px -305.77px; }
+  100% { background-position: -847.45px -305.77px; }
 }
