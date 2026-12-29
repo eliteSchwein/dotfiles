@@ -30,22 +30,6 @@ window {
   animation: lights 200s steps(4000) infinite;
 }
 
-/* A wave that starts behind the login box. */
-overlay {
-  background-image: url("file:///etc/greetd/wave.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  animation: wave 6s steps(120) infinite;
-}
-
-/* Cells of the grid that light up with each wave, in other places every time. */
-picture {
-  background-image: url("file:///etc/greetd/cells.png");
-  background-size: 3072px 2160px;
-  background-repeat: repeat;
-  animation: cells 6s steps(120) infinite, places 30s steps(600) infinite;
-}
-
 /* Login box. The corners at the top left and bottom right are cut off; GTK has no clip-path, so
    the lines and both parts of the surface are drawn one by one. They meet at a whole pixel,
    because a gap would be visible. */
@@ -287,31 +271,4 @@ infobar label {
 @keyframes lights {
   from { background-position: 0 0, 0 0, 0 0, 0 0, center; }
   to { background-position: 58368px -25920px, -58368px 25920px, 58368px 36720px, -58368px -36720px, center; }
-}
-
-@keyframes wave {
-  from { background-size: 29px 19px; }
-  to { background-size: 10486px 6720px; }
-}
-
-@keyframes cells {
-  0% { opacity: 0; }
-  12% { opacity: 1; }
-  30% { opacity: 0.7; }
-  80% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-/* Whole cells, so they stay between the lines. Pairs of keyframes, because GTK would slide them. */
-@keyframes places {
-  0% { background-position: 0.00px 0.00px; }
-  19.9% { background-position: 0.00px 0.00px; }
-  20% { background-position: 529.66px -7.84px; }
-  39.9% { background-position: 529.66px -7.84px; }
-  40% { background-position: 105.93px 521.38px; }
-  59.9% { background-position: 105.93px 521.38px; }
-  60% { background-position: 317.79px -482.18px; }
-  79.9% { background-position: 317.79px -482.18px; }
-  80% { background-position: -847.45px -305.77px; }
-  100% { background-position: -847.45px -305.77px; }
 }
