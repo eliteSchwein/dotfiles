@@ -85,7 +85,7 @@ install this: https://addons.mozilla.org/en-US/firefox/addon/pywalfox/
 | SUPER + F12                 | Restart Rillway                            |
 | SUPER + Right Mouse Key     | Resize Window                              |
 | SUPER + Left Mouse Key      | Move Window                                |
-| SUPER + .                   | Opens Emote Menu                           |
+| SUPER + .                   | Open Emoji Picker                          |
 | SUPER + L                   | Lockscreen                                 |
 | Media Keys                  | Control the Player shown in the Bar        |
 | SUPER + B                   | Toggle Blue Light Filter                   |

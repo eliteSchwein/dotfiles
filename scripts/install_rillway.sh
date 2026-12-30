@@ -13,7 +13,7 @@ log_info "Install Shell Packages"
 paru -S \
   rillway-git cava khal hypridle brightnessctl pacman-contrib accountsservice \
   networkmanager bluez bluez-utils libpulse pipewire pipewire-audio wireplumber \
-  noto-fonts-emoji matugen python-pywalfox \
+  noto-fonts-emoji wtype matugen python-pywalfox \
   qt5ct qt6ct-kde qt5-wayland qt6-wayland qt6-multimedia kimageformats \
   cups-pk-helper i2c-tools "${PACMAN_FLAGS[@]}"
 

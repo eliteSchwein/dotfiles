@@ -32,6 +32,7 @@ to_remove=(
   cliphist
   clipse
   clipse-bin
+  emote
   hyprland-preview-share-picker-git
   hyprlock
   playerctl

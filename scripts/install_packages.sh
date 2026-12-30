@@ -20,7 +20,7 @@ paru -S \
 log_info "Install Addon Packages"
 paru -S \
   ark dolphin-plugins kio-extras kio-fuse kde-cli-tools gwenview \
-  ydotool emote papirus-icon-theme-git \
+  ydotool papirus-icon-theme-git \
   gimp jq imagemagick \
   power-profiles-daemon \
   wl-clipboard phinger-cursors \

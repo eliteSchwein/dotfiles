@@ -23,11 +23,6 @@ hl.window_rule({
     no_focus = true,
 })
 
-hl.window_rule({
-    match = { class = "^emote$" },
-    stay_focused = true,
-})
-
 -- NOTE: idle_inhibit as a window rule was removed in newer Hyprland.
 -- Use hypridle rules/config instead.
 -- hl.window_rule({

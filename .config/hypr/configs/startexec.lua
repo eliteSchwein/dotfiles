@@ -48,7 +48,6 @@ hl.on("hyprland.start", function()
 
     -- Apps
     -- hl.exec_cmd("streamdeck -n")
-    -- hl.exec_cmd("emote")
     hl.exec_cmd("solaar --window=hide")
 
     -- Automount

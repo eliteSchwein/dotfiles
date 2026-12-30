@@ -48,6 +48,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(rillway .. " calendar"), { descriptio
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(rillway .. " radio"), { description = "Radio" })
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(rillway .. " activity"), { description = "Updates and what uses the microphone, camera or screen" })
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(rillway .. " tray"), { description = "Hidden tray icons" })
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(rillway .. " emojis"), { description = "Emojis" })
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(rillway .. " wallpaper random"), { description = "Random wallpaper" })
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(rillway .. " bars"), { description = "Show or hide all bars" })
 
@@ -115,7 +116,6 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(rillway .. " media previous"), { locked
 hl.bind("XF86PowerOff", hl.dsp.exec_cmd(rillway .. " control-center"))
 
 -- Misc
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("emote"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
 -- Cycle virtual desktops
